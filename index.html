@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>kitnahua.online — Loose Market &amp; Kirana Compute</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --red: #dc2626;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 8px 8px 80px; max-width: 680px; margin: 0 auto; font-size: 13.5px; }
+    [hidden] { display: none !important; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px; margin-bottom: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+    .btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 5px 9px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 0.8rem; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-speak { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .btn.ghost { background: #f8fafc; color: var(--muted); }
+    .btn.danger { color: var(--red); border-color: #fecaca; background: #fef2f2; }
+    .mic { border: 1px solid #bfdbfe; background: #eff6ff; color: #1d4ed8; padding: 5px 8px; border-radius: 7px; cursor: pointer; font-weight: 700; }
+    .mic.rec { background: #dc2626; color: #fff; border-color: #dc2626; animation: pulse 1.1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+    body[data-mode="manual"] .mic { display: none; }
+    .seg { display: inline-flex; background: #f1f5f9; border-radius: 7px; padding: 2px; border: 1px solid var(--border); }
+    .seg button { border: none; background: transparent; padding: 4px 8px; border-radius: 5px; font-size: 0.76rem; font-weight: 700; cursor: pointer; color: var(--muted); }
+    .seg button.active { background: #fff; color: var(--primary); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    input, select { border: 1px solid var(--border); border-radius: 7px; padding: 5px 7px; font-size: 0.82rem; background: #fff; color: var(--text); }
+    #status { font-size: 0.76rem; padding: 5px 8px; border-radius: 7px; background: #f1f5f9; color: var(--text); margin-top: 6px; }
+    #status.ok { background: var(--green-bg); color: var(--green-text); font-weight: 700; }
+    .qbox { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 6px; margin-top: 6px; }
+    .pill-row { display: flex; gap: 4px; overflow-x: auto; padding: 3px 0; scrollbar-width: none; }
+    .pill { border: 1px solid var(--border); background: #fff; padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .pill.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip { display: inline-flex; align-items: center; gap: 4px; background: #f0fdfa; border: 1px solid #99f6e4; color: #0f766e; padding: 3px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; margin: 2px; }
+    .chip button { border: none; background: none; color: var(--red); font-weight: 800; cursor: pointer; }
+    .lrow { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--border); gap: 6px; }
+    .lrow small { display: block; color: var(--muted); font-size: 0.74rem; }
+    .rate { width: 76px; padding: 4px 6px; }
+    .x { border: 1px solid #fecaca; background: #fef2f2; color: var(--red); border-radius: 6px; padding: 2px 7px; cursor: pointer; font-weight: 700; }
+    .prow { display: inline-flex; align-items: center; gap: 3px; margin: 2px; }
+    .phrase { border: 1px solid #cbd5e1; background: #f8fafc; padding: 4px 8px; border-radius: 7px; font-size: 0.76rem; cursor: pointer; }
+    .snap-grid { display: flex; gap: 6px; overflow-x: auto; margin-top: 6px; }
+    .snap-grid img { max-height: 120px; border-radius: 8px; border: 1px solid var(--border); cursor: zoom-in; }
+    .dock { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; color: #fff; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; max-width: 680px; margin: 0 auto; border-top-left-radius: 10px; border-top-right-radius: 10px; z-index: 50; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 100; }
+    .modal-box { background: #fff; padding: 14px; border-radius: 12px; text-align: center; max-width: 290px; width: 90%; }
+  </style>
+</head>
+<body data-mode="voice">
+
+  <div class="card">
+    <div class="row between" style="margin-bottom:5px;">
+      <div>
+        <strong style="font-size:0.98rem;color:var(--primary);">kitnahua.online</strong>
+        <div data-i18n="sub" style="font-size:0.7rem;color:var(--muted);">Loose Market &amp; Kirana Compute • Zero Data Stored</div>
+      </div>
+      <div class="row">
+        <button type="button" id="btnQr" class="btn">QR</button>
+        <button type="button" id="btnShare" class="btn">Share</button>
+        <button type="button" id="btnReset" class="btn danger">Reset</button>
+      </div>
+    </div>
+
+    <div class="row between">
+      <select id="langSelect" aria-label="Choose Language" style="font-weight:700;">
+        <option value="en-IN">English (India)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="te-IN">తెలుగు (Telugu)</option>
+        <option value="ta-IN">தமிழ் (Tamil)</option>
+        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+        <option value="ml-IN">മലയാളം (Malayalam)</option>
+        <option value="mr-IN">मराठी (Marathi)</option>
+        <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+        <option value="pa-IN">ਪੰਜਾਬੀ (Punjabi)</option>
+        <option value="or-IN">ଓଡ଼ିଆ (Odia)</option>
+        <option value="bn-IN">বাংলা (Bengali)</option>
+        <option value="as-IN">অসমীয়া (Assamese)</option>
+        <option value="ur-IN">اردو (Urdu)</option>
+        <option value="doi-IN">डोगरी (Dogri)</option>
+      </select>
+
+      <div class="seg" id="roleToggle">
+        <button type="button" data-role="customer" class="active">Customer</button>
+        <button type="button" data-role="vendor">Vendor</button>
+      </div>
+
+      <div class="seg" id="inputModeToggle">
+        <button type="button" data-mode="voice" class="active">Voice</button>
+        <button type="button" data-mode="manual">Manual</button>
+      </div>
+    </div>
+    <div id="status">Tap any item, weight, or denomination to auto-speak aloud.</div>
+  </div>
+
+  <div id="viewPick">
+    <div class="card">
+      <div class="row" style="margin-bottom:5px;">
+        <input type="text" id="searchInput" placeholder="Search 175 items..." style="flex:1;min-width:120px;" />
+        <button type="button" id="btnItemMic" class="mic" title="Speak Item">[Mic]</button>
+        <button type="button" id="btnSpeakSelectedItem" class="btn btn-speak" title="Speak Selected Item">Speak Item</button>
+      </div>
+
+      <div class="row">
+        <select id="itemDropdown" style="flex:1;min-width:180px;font-weight:700;"></select>
+        <button type="button" id="btnDelCatalogItem" class="btn danger" title="Remove from 175 catalog">- Catalog</button>
+      </div>
+
+      <div class="qbox">
+        <div class="row between" style="margin-bottom:3px;">
+          <span style="font-size:0.75rem;font-weight:700;">Weight (50g-25kg) • Tap to Speak &amp; Select:</span>
+          <div class="row">
+            <select id="wSelect" style="width:88px;"></select>
+            <input type="text" id="wInput" placeholder="350g" style="width:68px;" />
+            <button type="button" id="btnWMic" class="mic" title="Speak Weight">[Mic]</button>
+            <button type="button" id="btnSpeakWeightPrice" class="btn btn-speak" title="Speak Price for Weight">Speak Price</button>
+          </div>
+        </div>
+        <div class="pill-row" id="weightPills"></div>
+
+        <div class="row between" style="margin-top:5px;margin-bottom:3px;">
+          <span style="font-size:0.75rem;font-weight:700;">Denomination (Rs 5-Rs 2500) • Tap to Speak &amp; Select:</span>
+          <div class="row">
+            <select id="aSelect" style="width:88px;"></select>
+            <input type="number" id="aInput" placeholder="Rs" style="width:68px;" />
+            <button type="button" id="btnAMic" class="mic" title="Speak Amount">[Mic]</button>
+            <button type="button" id="btnSpeakDenomWeight" class="btn btn-speak" title="Speak Weight for Denomination">Speak Wt</button>
+          </div>
+        </div>
+        <div class="pill-row" id="amountPills"></div>
+
+        <div class="row between" style="margin-top:6px;padding-top:5px;border-top:1px dashed var(--border);">
+          <span id="qtyHint" style="font-size:0.76rem;font-weight:700;color:var(--primary);">--</span>
+          <div class="row">
+            <button type="button" id="btnMinus" class="btn danger">- Remove</button>
+            <button type="button" id="btnPlus" class="btn btn-primary">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:7px;">
+        <input type="text" id="ownName" placeholder="+ Add my own item" style="flex:1;" />
+        <button type="button" id="btnOwnMic" class="mic" title="Speak Custom Item">[Mic]</button>
+        <button type="button" id="btnOwnAdd" class="btn btn-primary">Add item</button>
+      </div>
+
+      <div style="margin-top:7px;">
+        <div style="font-size:0.74rem;font-weight:700;color:var(--muted);">In list (<span id="chipCount">0</span>)</div>
+        <div id="chips"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row between" style="margin-bottom:5px;">
+        <strong style="font-size:0.82rem;">Local Stall Phrases (Tap to Speak)</strong>
+        <div class="row">
+          <input type="text" id="phraseInput" placeholder="Add phrase..." style="width:130px;padding:4px 6px;font-size:0.78rem;" />
+          <button type="button" id="btnPhraseMic" class="mic" title="Speak new phrase">[Mic]</button>
+          <button type="button" id="btnPhraseAdd" class="btn btn-primary">+</button>
+        </div>
+      </div>
+      <div id="phraseList"></div>
+    </div>
+  </div>
+
+  <div id="viewList" hidden>
+    <div class="card">
+      <div class="row between" style="margin-bottom:6px;">
+        <strong>Your list</strong>
+        <button type="button" id="btnCompute" class="btn btn-primary">Kitna Hua</button>
+      </div>
+      <div id="listRows"></div>
+
+      <div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--border);">
+        <div style="font-size:0.74rem;font-weight:700;color:var(--primary-dark);margin-bottom:4px;">
+          Tap Item Phrase to Speak Aloud:
+        </div>
+        <div id="itemPhraseButtons" class="row"></div>
+      </div>
+
+      <div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:7px;margin-top:8px;">
+        <div class="row between" style="margin-bottom:6px;">
+          <strong style="font-size:0.82rem;">Do you have a price list?</strong>
+          <div class="row">
+            <button type="button" id="btnPriceYes" class="btn ghost">Yes</button>
+            <button type="button" id="btnPriceNo" class="btn ghost">No</button>
+          </div>
+        </div>
+
+        <div id="priceYes" hidden>
+          <div style="font-size:0.74rem;color:var(--muted);margin-bottom:5px;">
+            Upload close-up snaps of the price board (OCR reads prices automatically) or enter Rs/kg above:
+          </div>
+          <div class="row" style="margin-bottom:5px;">
+            <input type="file" id="boardSnapInput" accept="image/*,.txt,.csv" capture="environment" multiple style="font-size:0.76rem;flex:1;" />
+            <button type="button" id="btnClearSnaps" class="btn danger" style="padding:3px 7px;font-size:0.74rem;">Clear Snaps</button>
+          </div>
+          <div id="snapGallery" class="snap-grid"></div>
+        </div>
+
+        <div id="priceNo" hidden style="font-size:0.76rem;color:var(--muted);">
+          No price list: save your list in <strong>.txt</strong> form or send it on <strong>WhatsApp</strong>.
+        </div>
+      </div>
+
+      <div id="billBox" hidden style="margin-top:8px;padding:8px;background:var(--green-bg);color:var(--green-text);border-radius:8px;">
+        <div class="row between" style="margin-bottom:6px;">
+          <div>
+            <div id="billLabel" style="font-size:0.72rem;font-weight:700;">Total</div>
+            <strong id="billAmt" style="font-size:1.15rem;">Rs 0.00</strong>
+            <div id="billBase" style="font-size:0.72rem;"></div>
+          </div>
+          <div class="row">
+            <button type="button" id="btnSpeakBill" class="btn btn-primary">Speak bill</button>
+            <button type="button" id="btnCopyBill" class="btn">Copy Total</button>
+          </div>
+        </div>
+
+        <div class="row" style="padding-top:6px;border-top:1px dashed #86efac;">
+          <select id="opSel" style="width:72px;font-weight:700;">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+          </select>
+          <input type="number" id="opVal" placeholder="Value" step="any" style="width:85px;" />
+          <button type="button" id="btnOp" class="btn btn-primary">Apply</button>
+          <button type="button" id="btnUndoOp" class="btn">Undo</button>
+          <span id="opSteps" style="font-size:0.74rem;font-weight:700;"></span>
+        </div>
+      </div>
+
+      <div id="shareBox" hidden class="row" style="margin-top:8px;">
+        <button type="button" id="btnSave" class="btn btn-primary" style="flex:1;">Save .txt</button>
+        <button type="button" id="btnWa" class="btn" style="flex:1;background:#25d366;color:#fff;border-color:#25d366;">WhatsApp Share</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary style="cursor:pointer;font-weight:700;font-size:0.82rem;display:flex;justify-content:space-between;">
+        <span id="disclaimerTitle">Legal Disclaimers &amp; Regulatory Boundaries (Tap to Expand)</span>
+        <span id="disclaimerBadge" style="color:var(--primary);font-size:0.74rem;">v 9 Notices</span>
+      </summary>
+      <div id="disclaimerList" style="margin-top:6px;display:flex;flex-direction:column;gap:5px;font-size:0.74rem;"></div>
+    </details>
+    <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:0.72rem;color:var(--muted);">
+      <strong>DPDP Act 2023 Zero-Data Compliance:</strong> No cookies, no accounts, no analytics, and no server storage. All voice, list, and price-list snapshots stay strictly in device memory and vanish on Reset or tab close.
+    </div>
+  </div>
+
+  <div class="dock">
+    <strong id="dockInfo" style="font-size:0.85rem;">0 ITEMS</strong>
+    <button type="button" id="btnDockMain" class="btn btn-primary">Go to list -></button>
+  </div>
+
+  <div class="modal" id="qrModal">
+    <div class="modal-box">
+      <h4 style="margin-bottom:6px;">Share kitnahua.online</h4>
+           <img id="qrImg" src="" alt="QR Code for kitnahua.online" style="width:180px;height:180px;margin:8px auto;display:block;" />
+
+
+      <div style="font-size:0.78rem;font-weight:700;margin-bottom:8px;">https://kitnahua.online</div>
+      <button type="button" id="btnCloseQr" class="btn btn-primary" style="width:100%;">Close</button>
+    </div>
+  </div>
+
+    <script src="items-data.js"></script>
+  <script src="items-extra.js"></script>
+  <script src="lang-pack.js"></script>
+  <script src="disclaimers.js"></script>
+  <script src="ocr-loader.js"></script>
+  <script src="app.js?v=5"></script>
+
+</body>
+</html>

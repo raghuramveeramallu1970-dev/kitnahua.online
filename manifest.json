@@ -1,0 +1,27 @@
+{
+  "name": "kitnahua.online — Loose Market & Kirana Compute",
+  "short_name": "kitnahua.online",
+  "description": "Instant voice-first loose market & kirana calculator in 14 Indian languages. Calculate weight-to-rupees & rupees-to-weight with zero data stored.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "lang": "en-IN",
+  "categories": ["shopping", "utilities", "finance"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f766e'/%3E%3Ctext x='96' y='118' font-family='sans-serif' font-size='88' font-weight='900' fill='%23ffffff' text-anchor='middle'%3E₹%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230f766e'/%3E%3Ctext x='256' y='315' font-family='sans-serif' font-size='235' font-weight='900' fill='%23ffffff' text-anchor='middle'%3E₹%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

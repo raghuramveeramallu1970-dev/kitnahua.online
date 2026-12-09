@@ -1,0 +1,13 @@
+Copyright (c) 2026 kitnahua.online. All Rights Reserved.
+
+No permission is granted to copy, modify, redistribute, or use this source code
+for commercial or derivative works without prior written permission from the author.
+
+DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY:
+This software and website (kitnahua.online) are provided "AS IS" and "AS AVAILABLE",
+without warranty of any kind, express or implied, including but not limited to accuracy
+of voice recognition, optical character recognition (OCR), weight/price conversions,
+or arithmetic calculations. In no event shall the author or copyright holder be held
+liable for any direct, indirect, incidental, financial, or consequential loss or
+damages arising out of the use or inability to use this software. Users are solely
+responsible for verifying all weights, unit prices, and final amounts independently.
